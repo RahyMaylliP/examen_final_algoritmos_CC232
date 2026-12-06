@@ -1,0 +1,2 @@
+archivo,tipo_dato,fuente,fecha,version,licencia,tamano_bytes,sha256,particion,transformacion
+CP_83genes_nucleotide.nex,nexus_dna,Zenodo_10.5281/zenodo.3886964,2026-12-04,2020,CC-BY-4.0,1471350,75b87e7e779fc55214f4768f29904a9052cf99b98515c769d3690498c97ca2b9,carga_externa_cruda,ninguna
