@@ -1,0 +1,12 @@
+{
+  "campana_principal":{
+    "tamanos": [12,24,48],
+    "longitud": 1024,
+    "regimenes_carga": ["normal","estructurado","adversarial"],
+    "variantes": ["escaneo","min_heap"]
+  },
+  "extension_cs166":{},
+  "carga_externa": {},
+  "general" : "data/seeds.csv",
+  "repeticiones_tiempo": 5
+}
