@@ -75,7 +75,7 @@ Opción 1 (LCA). Justificación: El tema de `G12` requiere consultas de `parents
    |
    6
 ```
-Tabla de profundidades y saltos ($\text{L = \lfloor \log_2 7 \rfloor = 2\}$, potencias $2^0 = 1$, $2^1 = 2$):
+Tabla de profundidades y saltos ($\text{L} = \lfloor \log_2 7 \rfloor = 2$, potencias $2^0 = 1$, $2^1 = 2$):
 | Nodo (u) | `depth[u]` | `up[u][0]` ($2^0 = 1$) | `up[u][1]` ($2^1 = 2$) |
 |---|---|---|---|
 |0 | 0|	0| 0|

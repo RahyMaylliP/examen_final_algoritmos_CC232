@@ -18,7 +18,7 @@ Reconstruye un árbol enraizado por UPGMA a partir de secuencias públicas ya al
 
 ### Políticas deterministas y de invariante
 - **Regla de fusión y desempate**: Tanto el escaneo exhaustivo como la agenda de pares aplican exactamente la misma regla de fusión UPGMA y desempate determinista por cada par de identificadores menores $(i, j)$ para asegurar topologías idénticas.
-- **Inmutabilidad y control de revisión**: El árbol es un snapshot estático. El índice de *binary lifting* (`up`, `depth`) referencia única y exclusivamente a la revisión vigente (`index.tree_rev == tree.current_rev`) y solo se reconstruye desde cero ($\Theta(N \log N)$) si el árbol cambia a una nueva revisión; ante consultas sucesivas sobre la misma revisión, el índice se reutiliza sin recomputación.
+- **Inmutabilidad y control de revisión**: El árbol es un snapshot estático. El índice de *binary lifting* (`up`, `depth`) referencia única y exclusivamente a la revisión vigente (`index.tree_rev == tree.current_rev`) y solo se reconstruye desde cero ( $\Theta(N \log N)$ ) si el árbol cambia a una nueva revisión; ante consultas sucesivas sobre la misma revisión, el índice se reutiliza sin recomputación.
 - **Política de errores**: Si un identificador está fuera del rango válido ($0 \le u, v < N$) o se intenta consultar usando un índice asociado a una revisión obsoleta o distinta, la operación aborta inmediatamente sin ejecutar saltos y lanza un error explícito (`InvalidRevisionError` / `NodeOutOfBoundsError`), evitando devolver resultados corruptos.
 <!--- **Exclusiones**: Quedan fuera de alcance el ensamblaje de lecturas, alineamiento múltiple de secuencias, datos clínicos y afirmaciones biológicas.-->
 

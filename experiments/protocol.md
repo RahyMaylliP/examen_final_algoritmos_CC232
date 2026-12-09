@@ -26,7 +26,7 @@
 ## Validacion y oraculo
 - **Oráculo de topología**: Ambas variantes de UPGMA deben generar exactamente la misma secuencia de fusiones y el mismo árbol congelado para idéntica entrada.
 - **Oráculo de LCA**: El ascenso directo por `parent` actúa como oráculo exacto; el archivo `lca.csv` generado por *binary lifting* debe coincidir en el $100\%$ de las consultas con el *baseline*.
-- **Validación del invariante de revisión**: Las pruebas automatizadas (`test.sh`) verifican que consultar el índice de `rev = 1` tras una nueva fusión que produce `rev = 2` (ej. $\text{LCA}(6@\text{rev}1, 5@\text{rev}2)$) aborte en $0$ saltos lanzando `InvalidRevisionError`, y que un nodo fuera de $[0, N-1]$ lance `NodeOutOfBoundsError`.
+- **Validación del invariante de revisión**: Las pruebas automatizadas (`test.sh`) verifican que consultar el índice de `rev = 1` tras una nueva fusión que produce `rev = 2` ( ej. $\text{LCA}(6@\text{rev}1, 5@\text{rev}2)$ ) aborte en $0$ saltos lanzando `InvalidRevisionError`, y que un nodo fuera de $[0, N-1]$ lance `NodeOutOfBoundsError`.
 
 ## Criterios de exclusion y manejo de fallos
 - **Criterios de exclusión**: Se excluyen afirmaciones de inferencia biológica, datos clínicos, procesos de ensamblaje o alineamiento, y corridas donde ocurran mutaciones dinámicas frecuentes sin suficiente volumen de consultas $Q$ entre revisiones (limitación estructural documentada en `A.md`).
