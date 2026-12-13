@@ -141,7 +141,7 @@ public class TaxonLedger {
         checkElementIndex(i);
 
         TaxonEntry old = A[i];
-        for (int j = i; j < n - i; j++) {
+        for (int j = i; j < n - 1; j++) {
             A[j] = A[j + 1];
         }
         n--;
