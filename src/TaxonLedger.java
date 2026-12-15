@@ -2,6 +2,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 public class TaxonLedger {
+
     public record TaxonEntry(int id, String label, String sequence) {
         public TaxonEntry {
             if (id < 0) {
@@ -68,7 +69,10 @@ public class TaxonLedger {
     }
 
     private void checkInvariant() {
-        assert n >= 0 && n <= A.length : "Invariante violado: n=" + n + ", cap= " + A.length;
+        assert n >= 0 && n <= A.length : "Invariante violado: n=" +
+            n +
+            ", cap= " +
+            A.length;
     }
 
     public TaxonEntry get(int i) {
@@ -122,9 +126,13 @@ public class TaxonLedger {
             A[0].isLeaf() &&
             A[0].sequence().length() != sequence.length()
         ) {
-            throw new IllegalArgumentException("Longitud de la secuencia no coincide:" +
-                                             "\nesperada = " + A[0] +
-                                             "\nrecibida = " +sequence.length());
+            throw new IllegalArgumentException(
+                "Longitud de la secuencia no coincide:" +
+                    "\nesperada = " +
+                    A[0] +
+                    "\nrecibida = " +
+                    sequence.length()
+            );
         }
         TaxonEntry entry = new TaxonEntry(n, label, sequence);
         add(entry);
@@ -145,7 +153,7 @@ public class TaxonLedger {
             A[j] = A[j + 1];
         }
         n--;
-        if (A.length >= 3 * n) {
+        if (n > 0 && A.length >= 3 * n) {
             resize();
         }
         checkInvariant();
@@ -164,5 +172,45 @@ public class TaxonLedger {
     @Override
     public String toString() {
         return Arrays.toString(Arrays.copyOf(A, n));
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Prueba: TaxonLedger");
+
+        TaxonLedger ledger = new TaxonLedger();
+
+        ledger.appendTaxon("sp1", "ACGT");
+        ledger.appendTaxon("sp2", "ACGA");
+        ledger.appendTaxon("sp3", "ACGG");
+        System.out.println("Despues de append 3 taxones: " + ledger);
+        System.out.println("size=" + ledger.size() + " (esperado: 3)");
+        System.out.println(
+            "isEmpty=" + ledger.isEmpty() + " (esperado: false)"
+        );
+
+        TaxonLedger.TaxonEntry merged = ledger.registerMerge("(sp1,sp2)");
+        System.out.println(
+            "Fusion registrada: " + merged + " (esLeaf=" + merged.isLeaf() + ")"
+        );
+        System.out.println(
+            "size despues de fusion: " + ledger.size() + " (esperado: 4)"
+        );
+
+        int idx = ledger.indexOfByLabel("sp2");
+        System.out.println("indexOfByLabel(sp2): " + idx + " (esperado: 1)");
+        System.out.println(
+            "indexOfByLabel(inexistente): " +
+                ledger.indexOfByLabel("zzz") +
+                " (esperado: -1)"
+        );
+
+        System.out.println("get(0): " + ledger.get(0));
+
+        TaxonLedger.TaxonEntry removed = ledger.remove(1);
+        System.out.println("Removido en indice 1: " + removed);
+        System.out.println("Despues de remove(1): " + ledger);
+        System.out.println(
+            "size despues de remove: " + ledger.size() + " (esperado: 3)"
+        );
     }
 }

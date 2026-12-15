@@ -20,17 +20,31 @@ Reconstruye un árbol enraizado por UPGMA a partir de secuencias públicas ya al
 - **Regla de fusión y desempate**: Tanto el escaneo exhaustivo como la agenda de pares aplican exactamente la misma regla de fusión UPGMA y desempate determinista por cada par de identificadores menores $(i, j)$ para asegurar topologías idénticas.
 - **Inmutabilidad y control de revisión**: El árbol es un snapshot estático. El índice de *binary lifting* (`up`, `depth`) referencia única y exclusivamente a la revisión vigente (`index.tree_rev == tree.current_rev`) y solo se reconstruye desde cero ( $\Theta(N \log N)$ ) si el árbol cambia a una nueva revisión; ante consultas sucesivas sobre la misma revisión, el índice se reutiliza sin recomputación.
 - **Política de errores**: Si un identificador está fuera del rango válido ($0 \le u, v < N$) o se intenta consultar usando un índice asociado a una revisión obsoleta o distinta, la operación aborta inmediatamente sin ejecutar saltos y lanza un error explícito (`InvalidRevisionError` / `NodeOutOfBoundsError`), evitando devolver resultados corruptos.
-<!--- **Exclusiones**: Quedan fuera de alcance el ensamblaje de lecturas, alineamiento múltiple de secuencias, datos clínicos y afirmaciones biológicas.-->
 
 ## Comandos de compilación, ejecución y pruebas:
 
 ```bash
-bash run.sh --input data/demo --output results/demo
-bash test.sh --case S13
+bash test.sh --case S01     # TaxonLedger (S01)
+bash test.sh --case S02     # MergeJournal listas enlazadas (S02)
+bash test.sh --case S03     # CladeQueue colas y pilas (S03)
+bash test.sh --case S04     # TaxonOrder búsqueda BST (S04)
+bash test.sh --case S05     # TaxonOrder eliminación BST (S05)
+bash test.sh --case S06     # BalancedTaxa AVL (S06)
+bash test.sh --case S07     # ParAgenda métricas de heap (S07)
+bash test.sh --case S08     # CladeKeys keepActive (S08)
+bash test.sh --case S09     # CladeKeys growTreeIndex rehash (S09)
+bash test.sh --case S10     # CladeStats Map y Set propios (S10)
+bash test.sh --case S11-12  # PhyloGraph lista vs matriz (S11-S12)
+bash test.sh --case S13     # freezeTree LCA binary lifting (S13)
+
+# Ejecutar todos los casos
 bash test.sh
-bash benchmark.sh --profile principal --seeds data/seeds.csv --output results/principal.csv
-bash benchmark.sh --profile cs166 --seeds data/seeds.csv --output results/cs166.csv
+
+# Ejecutar el pipeline principal (requiere data/demo y queries.csv)
+bash run.sh --input data/demo --output results/demo
 ```
+
+Cada caso imprime `PASS`/`FAIL`, devuelve código de salida `0` si todas las aserciones pasan y distinto de `0` si alguna falla. Los logs de ejecución se guardan en `results/logs/` vinculados al SHA del commit correspondiente.
 
 ## Mapa de entregables:
 

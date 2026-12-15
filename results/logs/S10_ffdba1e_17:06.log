@@ -1,0 +1,11 @@
+=== Prueba S10: CladeStats ===
+countMembers {0,2,5}: 3 (esperado: 3)
+countColumnPatterns {0,1}: 1 (esperado: 1)
+size (2 taxones distintos): 2 (esperado: 2)
+Verificador java.util size: 3 (esperado: 3)
+frequencies size: 4 (esperado: 4)
+mostFrequent: A (esperado: A)
+firstDuplicate: 7 (esperado: 7)
+uniqueSorted: [1, 2, 4, 7]
+chooseImplementation(orden): SimpleSortedSet, AVL
+chooseImplementation(hash): SimpleHashSet, tabla hash

@@ -39,8 +39,11 @@ public class ParAgenda {
     private int maxHeapSize;
 
     public int size(){ return size;}
-
     public boolean isEmpty(){ return size==0;}
+
+    public long getCompar() { return compar; }
+    public long getDiscartObsolete() { return discartObsolete; }
+    public int getMaxHeapSize() { return maxHeapSize; }
 
     public void checkHeapInvariant(){
         for (int i = 1; i < size; i++) {
@@ -176,5 +179,48 @@ public class ParAgenda {
             throw new NoSuchElementException("La agenda esta vacia");
         }
         return heap[0];
+    }
+
+    public static void main(String[] args) {
+        System.out.println("=== Prueba: ParAgenda ===");
+
+        ParCandidato[] inicial = {
+            new ParCandidato(0, 1, 0.5),
+            new ParCandidato(2, 3, 0.2),
+            new ParCandidato(0, 2, 0.8),
+            new ParCandidato(1, 3, 0.2)
+        };
+
+        ParAgenda agendaHeapify = ParAgenda.heapify(inicial.clone());
+        System.out.println("heapify: size=" + agendaHeapify.size()
+                + " compar=" + agendaHeapify.getCompar()
+                + " maxHeap=" + agendaHeapify.getMaxHeapSize());
+        agendaHeapify.checkHeapInvariant();
+        System.out.println("heapify invariante: OK");
+
+        ParAgenda agendaInsert = new ParAgenda(inicial.length);
+        for (ParCandidato c : inicial) {
+            agendaInsert.insert(c);
+        }
+        System.out.println("inserciones: size=" + agendaInsert.size()
+                + " compar=" + agendaInsert.getCompar()
+                + " maxHeap=" + agendaInsert.getMaxHeapSize());
+        agendaInsert.checkHeapInvariant();
+        System.out.println("inserciones invariante: OK");
+
+        System.out.println("compar heapify vs insert: "
+                + agendaHeapify.getCompar() + " vs " + agendaInsert.getCompar());
+        System.out.println("maxHeap heapify vs insert: "
+                + agendaHeapify.getMaxHeapSize() + " vs " + agendaInsert.getMaxHeapSize());
+
+        boolean[] active = {true, true, true, true};
+        ParCandidato min = agendaHeapify.takeMinimum(active);
+        System.out.println("minimo extraido: (" + min.leftId() + "," + min.rightId()
+            + ") dist=" + min.distance() + " (esperado: (2,3) dist=0.2)");
+        System.out.println("obsoletos descartados: " + agendaHeapify.getDiscartObsolete());
+
+        agendaHeapify.insert(new ParCandidato(4, 5, 0.1));
+        System.out.println("tras insert size: " + agendaHeapify.size() + " (esperado: 4)");
+        System.out.println("isEmpty: " + agendaHeapify.isEmpty() + " (esperado: false)");
     }
 }
