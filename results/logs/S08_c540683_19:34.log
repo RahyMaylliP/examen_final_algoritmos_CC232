@@ -1,0 +1,18 @@
+=== Prueba S08: CladeKeys (keepActive) ===
+get(1): 100 (esperado: 100)
+get(5): 200 (esperado: 200)
+get(9): 300 (esperado: 300)
+keepActive(50,500,true): get(50)=500
+Tras remove(5): get(5)=null (esperado: null)
+get(1) tras remove(5): 100 (esperado: 100)
+get(999): null (esperado: null)
+
+=== Prueba S09: CladeKeys (growTreeIndex) ===
+Capacidad inicial: 2, n=0
+Tras insertar 2 claves (n=m): cap=2, n=2, alpha=1.0
+Tras duplicado 10: cap=2, n=2 (esperado: cap=2, n=2)
+Tras insertar 30 (n+1>m): cap=4, n=3, alpha=0.75
+Capacidad creció: PASS
+Todas accesibles tras rehash: PASS
+growTreeIndex(10,1000): get(10)=1000 (esperado: 1000)
+Tabla vacía: cap=1, n=0 -> PASS

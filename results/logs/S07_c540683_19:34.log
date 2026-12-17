@@ -1,0 +1,11 @@
+=== Prueba: ParAgenda ===
+heapify: size=4 compar=4 maxHeap=4
+heapify invariante: OK
+inserciones: size=4 compar=4 maxHeap=4
+inserciones invariante: OK
+compar heapify vs insert: 4 vs 4
+maxHeap heapify vs insert: 4 vs 4
+minimo extraido: (1,3) dist=0.2 (esperado: (2,3) dist=0.2)
+obsoletos descartados: 0
+tras insert size: 4 (esperado: 4)
+isEmpty: false (esperado: false)

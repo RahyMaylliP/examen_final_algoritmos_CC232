@@ -1,0 +1,12 @@
+Prueba S13: freezeTree
+
+Arbol congelado, rev=1, N=7, L=3
+LCA(0,0) base=0 lift=0 (esp 0) OK | saltos base=0 saltos lift=0
+LCA(4,4) base=4 lift=4 (esp 4) OK | saltos base=0 saltos lift=0
+LCA(6,1) base=1 lift=1 (esp 1) OK | saltos base=2 saltos lift=1
+LCA(6,5) base=0 lift=0 (esp 0) OK | saltos base=5 saltos lift=3
+LCA(3,4) base=1 lift=1 (esp 1) OK | saltos base=2 saltos lift=0
+N=1 LCA(0,0): 0 (esperado: 0) | saltos lift=0
+N=1 baseline(0,0): 0 (esperado: 0) | saltos base=0
+OK InvalidRevisionError
+OK NodeOutOfBoundsError

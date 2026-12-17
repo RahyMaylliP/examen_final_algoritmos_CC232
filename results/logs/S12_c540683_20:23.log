@@ -1,0 +1,30 @@
+
+=== Prueba S12: DFS, Ciclos, Componentes y Bosque ===
+Grafo con ciclo:
+  Lista  DFS:  [0, 1, 3, 4, 2]
+  Matriz DFS:  [0, 1, 3, 4, 2]
+  Equivalencia DFS: true (esperado: true)
+  Lista  ciclo: false (esperado: true)
+  Matriz ciclo: false (esperado: true)
+  Lista  componentes: 2
+  Matriz componentes: 2
+  Es bosque valido (lista): false (esperado: false)
+  Es bosque valido (matriz): false (esperado: false)
+
+Árbol (sin ciclo):
+  Lista  DFS:  [0, 1, 3, 4, 2]
+  Matriz DFS:  [0, 1, 3, 4, 2]
+  Lista  ciclo: false (esperado: false)
+  Matriz ciclo: false (esperado: false)
+  Lista  componentes: 1 (esperado: 1)
+  Matriz componentes: 1 (esperado: 1)
+  Es bosque valido (lista): true (esperado: true)
+  Es bosque valido (matriz): true (esperado: true)
+
+Singleton (N=1):
+  Lista  componentes: 1 (esperado: 1)
+  Matriz componentes: 1 (esperado: 1)
+  Lista  ciclo: false (esperado: false)
+  Matriz ciclo: false (esperado: false)
+  Lista  DFS desde 0: [0] (esperado: [0])
+  Matriz DFS desde 0: [0] (esperado: [0])

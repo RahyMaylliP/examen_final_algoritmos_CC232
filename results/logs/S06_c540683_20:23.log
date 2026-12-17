@@ -1,0 +1,8 @@
+Prueba S06: BalancedTaxa
+Orden LL (c,b,a): balanced=true (esperado: true)
+Orden RR (a,b,c): balanced=true (esperado: true)
+Orden LR (c,a,b): balanced=true (esperado: true)
+Orden RL (a,c,b): balanced=true (esperado: true)
+indexAlignment(b) en RL: 2 (esperado: 2)
+indexAlignment(zzz): null (esperado: null)
+Árbol grande: balanced=true, size=20, altura=4, noPierdeEtiquetas=PASS
