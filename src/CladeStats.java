@@ -1,3 +1,14 @@
+/**
+ * CladeStats (S10 — Map y Set propios)
+ *
+ * Origen: estructuras base del repositorio kapumota/CC-232-Java (semana 10:
+ * tabla hash con encadenamiento, set hash y set ordenado AVL).
+ * Modificaciones: implementación de SimpleHashMap (encadenamiento),
+ * SimpleHashSet y SimpleSortedSet (AVL) sin usar java.util dentro de las
+ * estructuras. Se adaptó al dominio para asociar cardinalidades de clados
+ * y contar patrones de columnas por conjunto de hojas (countMembers,
+ * countColumnPatterns). java.util solo aparece en el verificador de main().
+ */
 public class CladeStats {
 
     static class HashEntry<K, V> {

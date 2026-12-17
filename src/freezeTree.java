@@ -1,3 +1,15 @@
+/**
+ * freezeTree (S13 + Extensión CS166 — Árbol inmutable y LCA por binary lifting)
+ *
+ * Origen: clases base del repositorio kapumota/CC-232-Java (semana 13:
+ * sistema integrador de cola de prioridad, hashing y consultas acumuladas;
+ * árbol inmutable con control de revisión).
+ * Modificaciones: árbol filogenético enraizado e inmutable (snapshot) con
+ * tree_rev. Índice LCA por binary lifting (up[u][j], depth[u]) reconstruido
+ * solo al cambiar revisión. Incluye InvalidRevisionError y
+ * NodeOutOfBoundsError. Se añadio lcaBaseline() (ascenso directo por parent)
+ * para comparación de accesos/saltos y caso borde N=1.
+ */
 public class freezeTree {
 
     public static class InvalidRevisionError extends RuntimeException {

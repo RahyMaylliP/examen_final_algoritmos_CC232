@@ -5,8 +5,23 @@
     "regimenes_carga": ["normal","estructurado","adversarial"],
     "variantes": ["escaneo","min_heap"]
   },
-  "extension_cs166":{},
-  "carga_externa": {},
+  "extension_cs166":{
+    "arboles_prueba": ["data/external/singleton.nwk", "data/external/ejemplo.nwk"],
+    "consultas_lca": "data/external/queries.csv",
+    "metodo_baseline": "ascenso_directo_parent",
+    "metodo_extension": "binary_lifting",
+    "validacion_equivalencia": true,
+    "conteo_saltos": true
+  },
+  "carga_externa": {
+    "archivo_origen": "CP_83genes_nucleotide.nex",
+    "archivo_transformado": "data/external/alignment.csv",
+    "script_extraccion": "scripts/extraer_nexus_csv.sh",
+    "taxones": 30,
+    "columnas": 1024,
+    "regla_filtro": "columnas_sin_gap_ni_ambiguas",
+    "formato_salida": "taxon,secuencia"
+  },
   "general" : "data/seeds.csv",
   "repeticiones_tiempo": 5
 }

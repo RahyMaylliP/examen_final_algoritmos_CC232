@@ -1,3 +1,14 @@
+/**
+ * PhyloGraph (S11–S12 — Grafos, BFS/DFS, componentes y bosque)
+ *
+ * Origen: clases base del repositorio kapumota/CC-232-Java (semanas 11-12:
+ * grafo por lista de adyacencia y matriz de adyacencia, recorrido BFS/DFS,
+ * detección de ciclos, conteo de componentes conectados y auditoría de bosque).
+ * Modificaciones: se adaptó al dominio filogenético para validar la topología
+ * del árbol congelado (árbol enraizado, sin ciclos, cada nodo con un solo padre).
+ * Se añadió equivalencia lista vs matriz de adyacencia e inclusión de árbol
+ * singleton (N=1).
+ */
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -405,113 +416,126 @@ public class PhyloGraph {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Prueba: PhyloGraph ===");
+        String caso = (args.length > 0) ? args[0] : null;
 
-        Graph gList = new AdjacencyListGraph(6);
-        gList.addEdge(0, 1);
-        gList.addEdge(0, 2);
-        gList.addEdge(1, 3);
-        gList.addEdge(2, 4);
-        gList.addEdge(3, 4);
+        if (caso == null || caso.equals("S11")) {
+            System.out.println("=== Prueba S11: Lista vs Matriz de Adyacencia (BFS) ===");
 
-        Graph gMat = new AdjacencyMatrixGraph(6);
-        gMat.addEdge(0, 1);
-        gMat.addEdge(0, 2);
-        gMat.addEdge(1, 3);
-        gMat.addEdge(2, 4);
-        gMat.addEdge(3, 4);
+            Graph gList = new AdjacencyListGraph(6);
+            gList.addEdge(0, 1);
+            gList.addEdge(0, 2);
+            gList.addEdge(1, 3);
+            gList.addEdge(2, 4);
+            gList.addEdge(3, 4);
 
-        System.out.println("Grafo con ciclo:");
-        System.out.println("  Lista  BFS: " + bfsOrder(gList, 0));
-        System.out.println("  Matriz BFS: " + bfsOrder(gMat, 0));
-        System.out.println(
-            "  Equivalencia BFS: " +
-                bfsOrder(gList, 0).equals(bfsOrder(gMat, 0))
-        );
-        System.out.println(
-            "  Lista  ciclo: " + hasCycle(gList) + " (esperado: true)"
-        );
-        System.out.println(
-            "  Matriz ciclo: " + hasCycle(gMat) + " (esperado: true)"
-        );
-        System.out.println(
-            "  Equivalencia ciclo: " + (hasCycle(gList) == hasCycle(gMat))
-        );
-        ForestAudit aList = auditForest(gList);
-        ForestAudit aMat = auditForest(gMat);
-        System.out.println("  Lista  componentes: " + aList.components());
-        System.out.println("  Matriz componentes: " + aMat.components());
-        System.out.println(
-            "  Equivalencia componentes: " +
-                (aList.components() == aMat.components())
-        );
+            Graph gMat = new AdjacencyMatrixGraph(6);
+            gMat.addEdge(0, 1);
+            gMat.addEdge(0, 2);
+            gMat.addEdge(1, 3);
+            gMat.addEdge(2, 4);
+            gMat.addEdge(3, 4);
 
-        Graph tList = new AdjacencyListGraph(5);
-        tList.addEdge(0, 1);
-        tList.addEdge(0, 2);
-        tList.addEdge(1, 3);
-        tList.addEdge(1, 4);
+            System.out.println("Grafo con ciclo:");
+            System.out.println("  Lista  BFS:  " + bfsOrder(gList, 0));
+            System.out.println("  Matriz BFS:  " + bfsOrder(gMat, 0));
+            System.out.println("  Equivalencia BFS: " + bfsOrder(gList, 0).equals(bfsOrder(gMat, 0)) + " (esperado: true)");
+            System.out.println("  Lista  distancias: " + java.util.Arrays.toString(bfsDistances(gList, 0)));
+            System.out.println("  Matriz distancias: " + java.util.Arrays.toString(bfsDistances(gMat, 0)));
+            System.out.println("  Equivalencia distancias: "
+                    + java.util.Arrays.equals(bfsDistances(gList, 0), bfsDistances(gMat, 0)) + " (esperado: true)");
 
-        Graph tMat = new AdjacencyMatrixGraph(5);
-        tMat.addEdge(0, 1);
-        tMat.addEdge(0, 2);
-        tMat.addEdge(1, 3);
-        tMat.addEdge(1, 4);
+            Graph tList = new AdjacencyListGraph(5);
+            tList.addEdge(0, 1);
+            tList.addEdge(0, 2);
+            tList.addEdge(1, 3);
+            tList.addEdge(1, 4);
 
-        System.out.println("\nÁrbol:");
-        System.out.println(
-            "  Lista  ciclo: " + hasCycle(tList) + " (esperado: false)"
-        );
-        System.out.println(
-            "  Matriz ciclo: " + hasCycle(tMat) + " (esperado: false)"
-        );
-        System.out.println(
-            "  Lista  componentes: " +
-                countComponentsConnected(tList) +
-                " (esperado: 1)"
-        );
-        System.out.println(
-            "  Matriz componentes: " +
-                countComponentsConnected(tMat) +
-                " (esperado: 1)"
-        );
-        ForestAudit atList = auditForest(tList);
-        ForestAudit atMat = auditForest(tMat);
-        System.out.println(
-            "  Es bosque valido (lista): " +
-                atList.isValidForest() +
-                " (esperado: true)"
-        );
-        System.out.println(
-            "  Es bosque valido (matriz): " +
-                atMat.isValidForest() +
-                " (esperado: true)"
-        );
+            Graph tMat = new AdjacencyMatrixGraph(5);
+            tMat.addEdge(0, 1);
+            tMat.addEdge(0, 2);
+            tMat.addEdge(1, 3);
+            tMat.addEdge(1, 4);
 
-        Graph sList = new AdjacencyListGraph(1);
-        Graph sMat = new AdjacencyMatrixGraph(1);
-        System.out.println("\nSingleton (N=1):");
-        System.out.println(
-            "  Lista  componentes: " +
-                countComponentsConnected(sList) +
-                " (esperado: 1)"
-        );
-        System.out.println(
-            "  Matriz componentes: " +
-                countComponentsConnected(sMat) +
-                " (esperado: 1)"
-        );
-        System.out.println(
-            "  Lista  ciclo: " + hasCycle(sList) + " (esperado: false)"
-        );
-        System.out.println(
-            "  Matriz ciclo: " + hasCycle(sMat) + " (esperado: false)"
-        );
-        System.out.println(
-            "  Lista  BFS desde 0: " + bfsOrder(sList, 0) + " (esperado: [0])"
-        );
-        System.out.println(
-            "  Matriz BFS desde 0: " + bfsOrder(sMat, 0) + " (esperado: [0])"
-        );
+            System.out.println("\nÁrbol (sin ciclo):");
+            System.out.println("  Lista  BFS:  " + bfsOrder(tList, 0));
+            System.out.println("  Matriz BFS:  " + bfsOrder(tMat, 0));
+            System.out.println("  Equivalencia BFS: " + bfsOrder(tList, 0).equals(bfsOrder(tMat, 0)) + " (esperado: true)");
+
+            Graph sList = new AdjacencyListGraph(1);
+            Graph sMat = new AdjacencyMatrixGraph(1);
+            System.out.println("\nSingleton (N=1):");
+            System.out.println("  Lista  BFS desde 0: " + bfsOrder(sList, 0) + " (esperado: [0])");
+            System.out.println("  Matriz BFS desde 0: " + bfsOrder(sMat, 0) + " (esperado: [0])");
+        }
+
+        if (caso == null || caso.equals("S12")) {
+            System.out.println("\n=== Prueba S12: DFS, Ciclos, Componentes y Bosque ===");
+
+            Graph gList = new AdjacencyListGraph(6);
+            gList.addEdge(0, 1);
+            gList.addEdge(0, 2);
+            gList.addEdge(1, 3);
+            gList.addEdge(2, 4);
+            gList.addEdge(3, 4);
+
+            Graph gMat = new AdjacencyMatrixGraph(6);
+            gMat.addEdge(0, 1);
+            gMat.addEdge(0, 2);
+            gMat.addEdge(1, 3);
+            gMat.addEdge(2, 4);
+            gMat.addEdge(3, 4);
+
+            System.out.println("Grafo con ciclo:");
+            System.out.println("  Lista  DFS:  " + dfsOrder(gList, 0));
+            System.out.println("  Matriz DFS:  " + dfsOrder(gMat, 0));
+            System.out.println("  Equivalencia DFS: " + dfsOrder(gList, 0).equals(dfsOrder(gMat, 0)) + " (esperado: true)");
+            System.out.println("  Lista  ciclo: " + hasCycle(gList) + " (esperado: true)");
+            System.out.println("  Matriz ciclo: " + hasCycle(gMat) + " (esperado: true)");
+            ForestAudit aList = auditForest(gList);
+            ForestAudit aMat = auditForest(gMat);
+            System.out.println("  Lista  componentes: " + aList.components());
+            System.out.println("  Matriz componentes: " + aMat.components());
+            System.out.println("  Es bosque valido (lista): " + aList.isValidForest() + " (esperado: false)");
+            System.out.println("  Es bosque valido (matriz): " + aMat.isValidForest() + " (esperado: false)");
+
+            Graph tList = new AdjacencyListGraph(5);
+            tList.addEdge(0, 1);
+            tList.addEdge(0, 2);
+            tList.addEdge(1, 3);
+            tList.addEdge(1, 4);
+
+            Graph tMat = new AdjacencyMatrixGraph(5);
+            tMat.addEdge(0, 1);
+            tMat.addEdge(0, 2);
+            tMat.addEdge(1, 3);
+            tMat.addEdge(1, 4);
+
+            System.out.println("\nÁrbol (sin ciclo):");
+            System.out.println("  Lista  DFS:  " + dfsOrder(tList, 0));
+            System.out.println("  Matriz DFS:  " + dfsOrder(tMat, 0));
+            System.out.println("  Lista  ciclo: " + hasCycle(tList) + " (esperado: false)");
+            System.out.println("  Matriz ciclo: " + hasCycle(tMat) + " (esperado: false)");
+            System.out.println("  Lista  componentes: " + countComponentsConnected(tList) + " (esperado: 1)");
+            System.out.println("  Matriz componentes: " + countComponentsConnected(tMat) + " (esperado: 1)");
+            ForestAudit atList = auditForest(tList);
+            ForestAudit atMat = auditForest(tMat);
+            System.out.println("  Es bosque valido (lista): " + atList.isValidForest() + " (esperado: true)");
+            System.out.println("  Es bosque valido (matriz): " + atMat.isValidForest() + " (esperado: true)");
+
+            Graph sList = new AdjacencyListGraph(1);
+            Graph sMat = new AdjacencyMatrixGraph(1);
+            System.out.println("\nSingleton (N=1):");
+            System.out.println("  Lista  componentes: " + countComponentsConnected(sList) + " (esperado: 1)");
+            System.out.println("  Matriz componentes: " + countComponentsConnected(sMat) + " (esperado: 1)");
+            System.out.println("  Lista  ciclo: " + hasCycle(sList) + " (esperado: false)");
+            System.out.println("  Matriz ciclo: " + hasCycle(sMat) + " (esperado: false)");
+            System.out.println("  Lista  DFS desde 0: " + dfsOrder(sList, 0) + " (esperado: [0])");
+            System.out.println("  Matriz DFS desde 0: " + dfsOrder(sMat, 0) + " (esperado: [0])");
+        }
+
+        if (caso != null && !caso.equals("S11") && !caso.equals("S12")) {
+            System.err.println("Caso desconocido para PhyloGraph: " + caso);
+            System.exit(1);
+        }
     }
 }

@@ -1,3 +1,14 @@
+/**
+ * ParAgenda (S07 — Cola de prioridad min-heap)
+ *
+ * Origen: clase base del repositorio kapumota/CC-232-Java (semana 7:
+ * montículo binario mínimo con operaciones de inserción, extracción
+ * y heapify).
+ * Modificaciones: se adaptó al dominio UPGMA para gestionar pares
+ * candidatos de fusión con invalidación perezosa (takeMinimum descarta
+ * pares obsoletos). Se añadieron getters de métricas: getCompar(),
+ * getDiscartObsolete(), getMaxHeapSize().
+ */
 import java.util.NoSuchElementException;
 import java.util.Objects;
 

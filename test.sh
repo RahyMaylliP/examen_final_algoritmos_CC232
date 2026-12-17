@@ -29,7 +29,8 @@ CASE_FILES[S07]="ParAgenda.java";          CASE_CLASS[S07]="ParAgenda"
 CASE_FILES[S08]="CladeKeys.java";          CASE_CLASS[S08]="CladeKeys"
 CASE_FILES[S09]="CladeKeys.java";          CASE_CLASS[S09]="CladeKeys"
 CASE_FILES[S10]="CladeStats.java";         CASE_CLASS[S10]="CladeStats"
-CASE_FILES[S11-12]="PhyloGraph.java";      CASE_CLASS[S11-12]="PhyloGraph"
+CASE_FILES[S11]="PhyloGraph.java";         CASE_CLASS[S11]="PhyloGraph"
+CASE_FILES[S12]="PhyloGraph.java";         CASE_CLASS[S12]="PhyloGraph"
 CASE_FILES[S13]="freezeTree.java";         CASE_CLASS[S13]="freezeTree"
 
 OVERALL=0
@@ -57,7 +58,7 @@ run_case() {
     return
   fi
 
-  java -cp "$SRC" "$cls" >> "$log" 2>&1
+  java -cp "$SRC" "$cls" "$c" >> "$log" 2>&1
   local run_rc=$?
 
   if [[ $run_rc -ne 0 ]]; then
@@ -71,7 +72,7 @@ run_case() {
 }
 
 if [[ -z "$CASE" ]]; then
-  for c in S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11-12 S13; do
+  for c in S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13; do
     run_case "$c"
   done
 else

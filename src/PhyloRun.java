@@ -1,3 +1,14 @@
+/**
+ * PhyloRun (S13 — Coordinación CLI, UPGMA y exportación de resultados)
+ *
+ * Origen: clase integradora del repositorio kapumota/CC-232-Java (semana 13:
+ * sistema integrador que combina cola de prioridad, hashing y consultas).
+ * Modificaciones: punto de entrada del proyecto de reconstrucción filogenética.
+ * Lee secuencias alineadas, calcula matriz de distancias de Hamming, ejecuta
+ * UPGMA (escaneo o min_heap con ParAgenda) ponderada por cardinalidades de
+ * hoja, congela el árbol con freezeTree y exporta merges.csv, tree.nwk,
+ * counts.csv y lca.csv (ejecutando lca y lcaBaseline para comparar saltos).
+ */
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
