@@ -1,4 +1,4 @@
-Declaro que los aportes atribuidos a mi persona corresponden a mi trabajo; he identificado las colaboraciones, las fuentes y el uso o no uso de IA; los datos y resultados tienen la procedencia indicada y puedo explicar y ejecutar mis contribuciones. Confirmo la versión evaluada mediante el SHA `7a5a3f422d576365bf7e7128d6f47580d2f7ee51` (`7a5a3f4`), registrado también en Moodle.
+Declaro que los aportes atribuidos a mi persona corresponden a mi trabajo; he identificado las colaboraciones, las fuentes y el uso o no uso de IA; los datos y resultados tienen la procedencia indicada y puedo explicar y ejecutar mis contribuciones. Confirmo la versión evaluada mediante el SHA `66ae7b9738894e6ecc1ce9b03bdb96643fbd1082` (`66ae7b9`), registrado también en Moodle.
 
 # Uso de IA
 

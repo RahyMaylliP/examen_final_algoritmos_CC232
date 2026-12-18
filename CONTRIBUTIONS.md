@@ -2,7 +2,7 @@
 
 Autor: RahyMaylliP (`rahy.maylli.p@uni.pe`)  
 Fecha de cierre: 2026-12-17  
-SHA de la versión entregada: `7a5a3f422d576365bf7e7128d6f47580d2f7ee51` (`7a5a3f4`)
+SHA de la versión de código entregada: `66ae7b9738894e6ecc1ce9b03bdb96643fbd1082` (`66ae7b9`)
 
 Registro de tareas: **tarea → fecha → archivo → prueba → SHA**.
 
@@ -17,6 +17,7 @@ Registro de tareas: **tarea → fecha → archivo → prueba → SHA**.
 | Pruebas y modificaciones de integración | 2026-12-16 | `src/CladeStats.java`, `src/ParAgenda.java`, `src/PhyloGraph.java`, `src/PhyloRun.java`, `src/TaxonLedger.java`, `src/freezeTree.java`, `test.sh`, `experiments/configuration.json` | `bash test.sh` | `5719cf6` |
 | Datos demo/external, semillas y logs de evidencia | 2026-12-16 | `data/demo/alignment.csv`, `data/demo/queries.csv`, `data/external/alignment.csv`, `data/external/queries.csv`, `data/seeds.csv`, `results/logs/` | `bash test.sh` y `bash run.sh --input data/demo --output results/demo` | `f413078` |
 | Cierre: corrección de integración, benchmark real, carga externa, E2E y documentación | 2026-12-17 | `src/PhyloRun.java`, `src/ParAgenda.java`, `src/CladeStats.java`, `src/PhyloGraph.java`, `test.sh`, `run.sh`, `benchmark.sh`, `scripts/extraer_nexus_csv.sh`, `data/manifest.csv`, `data/SHA256SUMS.txt`, `data/SOURCES.md`, `docs/Informe_tecnico.md`, `docs/Matriz_CC232.md`, `README.md` | `bash test.sh` (S01–S13 + E2E), `bash benchmark.sh --profile principal ...`, `bash benchmark.sh --profile cs166 ...` | `7a5a3f4` |
+| Corrección de S13: la prueba devuelve código de error si falla una aserción | 2026-12-18 | `src/freezeTree.java` | `bash test.sh --case S13` | `66ae7b9` |
 
 ## Evidencia de pruebas
 
