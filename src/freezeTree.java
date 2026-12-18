@@ -251,6 +251,7 @@ public class freezeTree {
 
     public static void main(String[] args) {
         System.out.println("Prueba S13: freezeTree\n");
+        boolean ok = true;
 
         int[] parent = { -1, 0, 0, 1, 1, 2, 3 };
         String[] labels = { "n0", "n1", "n2", "n3", "n4", "n5", "n6" };
@@ -280,6 +281,7 @@ public class freezeTree {
             int v = queries[i][1];
             int bl = tree.lcaBaseline(1, u, v);
             int bh = tree.lca(1, u, v);
+            if (bl != expected[i] || bh != expected[i]) ok = false;
             System.out.println(
                 "LCA(" +
                     u +
@@ -306,15 +308,19 @@ public class freezeTree {
             new String[] { "r" },
             new boolean[] { true }
         );
+        int singleLift = single.lca(1, 0, 0);
+        if (singleLift != 0) ok = false;
         System.out.println(
             "N=1 LCA(0,0): " +
-                single.lca(1, 0, 0) +
+                singleLift +
                 " (esperado: 0) | saltos lift=" +
                 single.getLcaJumps()
         );
+        int singleBase = single.lcaBaseline(1, 0, 0);
+        if (singleBase != 0) ok = false;
         System.out.println(
             "N=1 baseline(0,0): " +
-                single.lcaBaseline(1, 0, 0) +
+                singleBase +
                 " (esperado: 0) | saltos base=" +
                 single.getLcaBaselineJumps()
         );
@@ -322,6 +328,7 @@ public class freezeTree {
         try {
             tree.lca(2, 6, 5);
             System.out.println("FALLO: no se lanzo InvalidRevisionError");
+            ok = false;
         } catch (InvalidRevisionError e) {
             System.out.println("OK InvalidRevisionError");
         }
@@ -329,8 +336,11 @@ public class freezeTree {
         try {
             tree.lca(1, 0, 7);
             System.out.println("FALLO: no se lanzo NodeOutOfBoundsError");
+            ok = false;
         } catch (NodeOutOfBoundsError e) {
             System.out.println("OK NodeOutOfBoundsError");
         }
+
+        if (!ok) System.exit(1);
     }
 }
