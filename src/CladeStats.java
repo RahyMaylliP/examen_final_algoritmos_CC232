@@ -255,11 +255,35 @@ public class CladeStats {
         SimpleSortedSet<Integer> members
     ) {
         if (sequences == null || members == null) return 0;
-        SimpleHashSet<String> seen = new SimpleHashSet<>();
         Object[] arr = members.toArray();
+        int[] idx = new int[arr.length];
+        int k = 0;
         for (int i = 0; i < arr.length; i++) {
-            Integer m = (Integer) arr[i];
-            if (m >= 0 && m < sequences.length) seen.add(sequences[m]);
+            int m = (Integer) arr[i];
+            if (m >= 0 && m < sequences.length) idx[k++] = m;
+        }
+        if (k == 0) return 0;
+        int len = sequences[idx[0]].length();
+        for (int i = 1; i < k; i++) {
+            len = Math.min(len, sequences[idx[i]].length());
+        }
+        SimpleHashSet<String> seen = new SimpleHashSet<>();
+        int[] code = new int[k];
+        for (int col = 0; col < len; col++) {
+            StringBuilder sig = new StringBuilder(k);
+            for (int t = 0; t < k; t++) {
+                char ch = sequences[idx[t]].charAt(col);
+                int c = t;
+                for (int p = 0; p < t; p++) {
+                    if (sequences[idx[p]].charAt(col) == ch) {
+                        c = code[p];
+                        break;
+                    }
+                }
+                code[t] = c;
+                sig.append((char) ('0' + c));
+            }
+            seen.add(sig.toString());
         }
         return seen.size();
     }

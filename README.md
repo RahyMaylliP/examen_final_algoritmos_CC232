@@ -34,7 +34,8 @@ bash test.sh --case S07     # ParAgenda métricas de heap (S07)
 bash test.sh --case S08     # CladeKeys keepActive (S08)
 bash test.sh --case S09     # CladeKeys growTreeIndex rehash (S09)
 bash test.sh --case S10     # CladeStats Map y Set propios (S10)
-bash test.sh --case S11-12  # PhyloGraph lista vs matriz (S11-S12)
+bash test.sh --case S11     # PhyloGraph lista vs matriz (S11)
+bash test.sh --case S12     # PhyloGraph DFS, ciclos, componentes y bosque (S12)
 bash test.sh --case S13     # freezeTree LCA binary lifting (S13)
 
 # Ejecutar todos los casos
@@ -42,6 +43,10 @@ bash test.sh
 
 # Ejecutar el pipeline principal (requiere data/demo y queries.csv)
 bash run.sh --input data/demo --output results/demo
+
+# Campaña de benchmark (perfiles principal y cs166)
+bash benchmark.sh --profile principal --seeds data/seeds.csv --output results/bench_principal.csv
+bash benchmark.sh --profile cs166 --seeds data/seeds.csv --output results/bench_CS166.csv
 ```
 
 Cada caso imprime `PASS`/`FAIL`, devuelve código de salida `0` si todas las aserciones pasan y distinto de `0` si alguna falla. Los logs de ejecución se guardan en `results/logs/` vinculados al SHA del commit correspondiente.

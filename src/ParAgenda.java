@@ -154,12 +154,8 @@ public class ParAgenda {
     }
 
     private boolean isValid(ParCandidato par, boolean[] active){
-        boolean leftComp=par.leftId()<active.length;
-        boolean rightComp=par.rightId()<active.length;
-        boolean leftActive=active[par.leftId()];
-        boolean rightActive=active[par.rightId()];
-
-        return leftComp && rightComp && leftActive && rightActive;
+        if (par.leftId() >= active.length || par.rightId() >= active.length) return false;
+        return active[par.leftId()] && active[par.rightId()];
     }
 
     private void bubbleUp(int i) {

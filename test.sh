@@ -3,7 +3,7 @@
 SRC="src"
 LOG_DIR="results/logs"
 SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
-TIMESTAMP=$(date +%H:%M)
+TIMESTAMP=$(date +%H-%M)
 
 mkdir -p "$LOG_DIR"
 
@@ -71,10 +71,35 @@ run_case() {
   echo "PASS: $c"
 }
 
+run_e2e() {
+  echo "--- Caso E2E ---"
+  local tmp
+  tmp=$(mktemp -d)
+  local ok=1
+  bash run.sh --input data/demo --output "$tmp/escaneo" > /dev/null 2>&1 || ok=0
+  java -cp "$SRC" PhyloRun --input data/demo --output "$tmp/heap" --variant min_heap > /dev/null 2>&1 || ok=0
+  if [[ $ok -eq 1 ]]; then
+    [[ -s "$tmp/escaneo/tree.nwk" && -s "$tmp/escaneo/counts.csv" && -s "$tmp/escaneo/lca.csv" ]] || ok=0
+    [[ "$(head -n 1 "$tmp/escaneo/merges.csv")" == "paso,hijo1,hijo2,padre,distancia,cardinalidad" ]] || ok=0
+    [[ "$(wc -l < "$tmp/escaneo/merges.csv")" -eq 4 ]] || ok=0
+    cmp -s "$tmp/escaneo/tree.nwk" "$tmp/heap/tree.nwk" || ok=0
+  fi
+  rm -rf "$tmp"
+  if [[ $ok -eq 1 ]]; then
+    echo "PASS: E2E"
+  else
+    echo "FAIL: E2E"
+    OVERALL=1
+  fi
+}
+
 if [[ -z "$CASE" ]]; then
   for c in S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13; do
     run_case "$c"
   done
+  run_e2e
+elif [[ "$CASE" == "E2E" ]]; then
+  run_e2e
 else
   run_case "$CASE"
 fi

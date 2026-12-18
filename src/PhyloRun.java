@@ -199,8 +199,6 @@ public class PhyloRun {
                     return (
                         !name.equals("queries.csv") &&
                         (name.endsWith(".txt") ||
-                            name.endsWith(".fasta") ||
-                            name.endsWith(".fa") ||
                             name.endsWith(".seq") ||
                             name.endsWith(".csv"))
                     );
@@ -223,6 +221,8 @@ public class PhyloRun {
             try (BufferedReader br = Files.newBufferedReader(file)) {
                 String line;
                 boolean headerSkipped = false;
+                String currentLabel = null;
+                StringBuilder currentSeq = null;
                 while ((line = br.readLine()) != null) {
                     line = line.trim();
                     if (line.isEmpty()) continue;
@@ -231,19 +231,31 @@ public class PhyloRun {
                         continue;
                     }
                     if (line.startsWith(">")) {
-                        String label = line.substring(1).trim();
-                        StringBuilder sb = new StringBuilder();
-                        while ((line = br.readLine()) != null) {
-                            line = line.trim();
-                            if (line.isEmpty() || line.startsWith(">")) break;
-                            sb.append(line);
+                        if (currentLabel != null) {
+                            labels.add(currentLabel);
+                            sequences.add(currentSeq.toString());
                         }
-                        labels.add(label);
-                        sequences.add(sb.toString());
+                        currentLabel = line.substring(1).trim();
+                        currentSeq = new StringBuilder();
+                    } else if (currentLabel != null) {
+                        currentSeq.append(line);
+                    } else if (isCsv) {
+                        String[] parts = line.split(",", 2);
+                        if (parts.length >= 2) {
+                            labels.add(parts[0].trim());
+                            sequences.add(parts[1].trim());
+                        } else {
+                            labels.add("t" + labels.size());
+                            sequences.add(line);
+                        }
                     } else {
                         labels.add("t" + labels.size());
                         sequences.add(line);
                     }
+                }
+                if (currentLabel != null) {
+                    labels.add(currentLabel);
+                    sequences.add(currentSeq.toString());
                 }
             }
         }
@@ -280,6 +292,7 @@ public class PhyloRun {
         int N = 2 * n - 1;
 
         int[] parent = new int[N];
+        java.util.Arrays.fill(parent, -1);
         String[] nodeLabels = new String[N];
         boolean[] isLeaf = new boolean[N];
         int[] leafCount = new int[N];
@@ -376,12 +389,12 @@ public class PhyloRun {
         int N = 2 * n - 1;
 
         int[] parent = new int[N];
+        java.util.Arrays.fill(parent, -1);
         String[] nodeLabels = new String[N];
         boolean[] isLeaf = new boolean[N];
         int[] leafCount = new int[N];
 
         for (int i = 0; i < n; i++) {
-            parent[i] = -1;
             nodeLabels[i] = labels.get(i);
             isLeaf[i] = true;
             leafCount[i] = 1;
@@ -408,7 +421,6 @@ public class PhyloRun {
 
         int nextId = n;
         int rev = 1;
-        long obsoleteDiscarded = 0;
         List<MergeStep> history = new ArrayList<>();
 
         while (agenda.size() > 0) {
@@ -421,11 +433,6 @@ public class PhyloRun {
 
             int i = cand.leftId();
             int j = cand.rightId();
-
-            if (!active[i] || !active[j]) {
-                obsoleteDiscarded++;
-                continue;
-            }
 
             int u = nextId++;
             parent[i] = u;
@@ -466,8 +473,8 @@ public class PhyloRun {
             leafCount,
             rev,
             history,
-            0,
-            obsoleteDiscarded,
+            agenda.getCompar(),
+            agenda.getDiscartObsolete(),
             agenda.getMaxHeapSize()
         );
     }
@@ -483,7 +490,7 @@ public class PhyloRun {
         UpgmaResult r
     ) throws IOException {
         try (BufferedWriter bw = Files.newBufferedWriter(path)) {
-            bw.write("paso,hijos,padre,distancia,cardinalidad");
+            bw.write("paso,hijo1,hijo2,padre,distancia,cardinalidad");
             bw.newLine();
             for (MergeStep m : r.mergeHistory) {
                 bw.write(

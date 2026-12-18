@@ -1,4 +1,5 @@
 *.txt
+!SHA256SUMS.txt
 *.tex
 *.nex
 *.class

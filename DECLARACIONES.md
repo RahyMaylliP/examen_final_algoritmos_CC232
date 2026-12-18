@@ -3,11 +3,12 @@ Declaro que los aportes atribuidos a mi persona corresponden a mi trabajo; he id
 # Uso de IA
 
 * Herramienta: Gemini
-* Fecha: 3 al 5 de diciembre de 2026
+* Fecha: 3 al 17 de diciembre de 2026
 * Propósito: Aclarar conceptos algorítmicos generales de la extensión CS166 y para el dominio del proyecto, estructurar la documentación de inicio y revisar ortografía, diseño y correcciones de borradores propios.
 * Resumen de las consultas realizadas:
   1. Explicación conceptual de RMQ y explicacion más detallada sobre el funcionamiento de los tipos de estructuras de datos y algoritmos relacionados al tema
   2. Revisión ortográfica, de coherencia y la de estructuras de los parrafos redactados en los archivos de markdown
+  3. Explicación de herramientas que no conocía integradas en el lenguaje de Java
 * Parte afectada: Comprensión conceptual de diseño y organización o corrección de cada markdown.
 * Verificación: Todas las explicaciones y estructuras fueron contrastadas directamente de los archivos pertinentes de la pagina del curso en [UNIVIRTUAL](https://univirtual.uni.pe/) (00_Reglamento_CC232.md, 01_Entrega_Obligatoria_CC232.md, G12_Proyecto.md, Topics_algorithms.pdf) y la bibliografía técnica (Bender & Farach-Colton 2000; cp-algorithms)
 

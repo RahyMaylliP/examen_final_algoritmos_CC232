@@ -13,4 +13,8 @@
 - Regla de selección de columnas: los 30 taxones y las primeras 1024 columnas en orden de aparición que no contengan -, ? ni bases ambiguas
 
 ## Control sintético
-- [tu generador: secuencias de longitud fija con árbol conocido]
+- Generador determinista interno en `benchmark.sh` (`gen_alignment`), con semillas de `data/seeds.csv`:
+  - `normal`: secuencia base con tasa de mutación creciente por taxón.
+  - `estructurado`: 4 consensos con mutaciones pequeñas (distancias repetidas).
+  - `adversarial`: 6 consensos idénticos entre sí (empates masivos y pares obsoletos).
+- Salida: CSV `taxon,secuencia` de longitud 1024, generado en un directorio temporal por corrida.

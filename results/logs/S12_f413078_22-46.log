@@ -1,16 +1,19 @@
-=== Prueba: PhyloGraph ===
+
+=== Prueba S12: DFS, Ciclos, Componentes y Bosque ===
 Grafo con ciclo:
-  Lista  BFS: [0, 1, 2, 3, 4]
-  Matriz BFS: [0, 1, 2, 3, 4]
-  Equivalencia BFS: true
+  Lista  DFS:  [0, 1, 3, 4, 2]
+  Matriz DFS:  [0, 1, 3, 4, 2]
+  Equivalencia DFS: true (esperado: true)
   Lista  ciclo: false (esperado: true)
   Matriz ciclo: false (esperado: true)
-  Equivalencia ciclo: true
   Lista  componentes: 2
   Matriz componentes: 2
-  Equivalencia componentes: true
+  Es bosque valido (lista): false (esperado: false)
+  Es bosque valido (matriz): false (esperado: false)
 
-Árbol:
+Árbol (sin ciclo):
+  Lista  DFS:  [0, 1, 3, 4, 2]
+  Matriz DFS:  [0, 1, 3, 4, 2]
   Lista  ciclo: false (esperado: false)
   Matriz ciclo: false (esperado: false)
   Lista  componentes: 1 (esperado: 1)
@@ -23,5 +26,5 @@ Singleton (N=1):
   Matriz componentes: 1 (esperado: 1)
   Lista  ciclo: false (esperado: false)
   Matriz ciclo: false (esperado: false)
-  Lista  BFS desde 0: [0] (esperado: [0])
-  Matriz BFS desde 0: [0] (esperado: [0])
+  Lista  DFS desde 0: [0] (esperado: [0])
+  Matriz DFS desde 0: [0] (esperado: [0])

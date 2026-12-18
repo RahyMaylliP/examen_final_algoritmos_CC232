@@ -1,8 +1,0 @@
-=== Prueba S02: MergeJournal ===
-SLList antes:    [10:fusion(A,B) -> 20:fusion(C,D) -> 30:fusion(E,F) -> 40:fusion(G,H)] (head=10, tail=40, size=4)
-SLList tras drop(20): [10:fusion(A,B) -> 30:fusion(E,F) -> 40:fusion(G,H)] (head=10, tail=40, size=3)
-SLList orden conservado: PASS
-DLList antes:    [10:fusion(A,B) <-> 20:fusion(C,D) <-> 30:fusion(E,F) <-> 40:fusion(G,H)] (head=10, tail=40, size=4, invariant=true)
-DLList tras drop(30): [10:fusion(A,B) <-> 20:fusion(C,D) <-> 40:fusion(G,H)] (head=10, tail=40, size=3, invariant=true)
-DLList orden + reciprocidad: PASS
-DLList vaciado: size=0 head=-1 tail=-1 invariant=true -> PASS

@@ -1,0 +1,2 @@
+variante,tamaño,régimen,semilla,fusiones,pares_inspeccionados,tamaño_cola,métricas_dominio,estado
+escaneo,30,cs166,999,29,4495,0,lift=18;baseline=47;equivalentes=true,OK

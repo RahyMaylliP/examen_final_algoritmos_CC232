@@ -1,0 +1,17 @@
+=== Prueba S11: Lista vs Matriz de Adyacencia (BFS) ===
+Grafo con ciclo:
+  Lista  BFS:  [0, 1, 2, 3, 4]
+  Matriz BFS:  [0, 1, 2, 3, 4]
+  Equivalencia BFS: true (esperado: true)
+  Lista  distancias: [0, 1, 1, 2, 2, -1]
+  Matriz distancias: [0, 1, 1, 2, 2, -1]
+  Equivalencia distancias: true (esperado: true)
+
+Árbol (sin ciclo):
+  Lista  BFS:  [0, 1, 2, 3, 4]
+  Matriz BFS:  [0, 1, 2, 3, 4]
+  Equivalencia BFS: true (esperado: true)
+
+Singleton (N=1):
+  Lista  BFS desde 0: [0] (esperado: [0])
+  Matriz BFS desde 0: [0] (esperado: [0])

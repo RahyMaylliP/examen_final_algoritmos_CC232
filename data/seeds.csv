@@ -1,0 +1,5 @@
+semilla_id,valor,uso
+s1,42,sintetico_normal
+s2,123,sintetico_estructurado
+s3,777,sintetico_adversarial
+s4,999,consultas_lca

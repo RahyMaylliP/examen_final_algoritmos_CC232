@@ -1,8 +1,8 @@
 /**
  * TaxonLedger (S01 — Ledger dinámico de registros)
  *
- * Origen: clase base del repositorio kapumota/CC-232-Java (semana 1:
- * arreglo dinámico redimensionable de registros).
+ * Origen: clase base del repositorio kapumota/CC-232-Java
+ * (semana 1: arreglo dinámico redimensionable de registros).
  * Modificaciones: se adaptó al dominio filogenético para catalogar
  * taxones hoja y nodos internos de fusiones UPGMA. Cada entrada guarda
  * id, etiqueta y secuencia (null en nodos internos). Se añadió
