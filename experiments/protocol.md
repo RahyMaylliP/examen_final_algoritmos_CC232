@@ -16,12 +16,35 @@
    - **Extensión**: Preprocesa una tabla de saltos `up[u][j]` de potencias de dos ($2^j$). Costo de construcción $\Theta(N \log N)$, memoria auxiliar $\Theta(N \log N)$ y costo por consulta $O(\log N)$ saltos. *(Nota: Se descartaron Suffix Automata y BWT de CS166 porque operan sobre cadenas lineales y confunden coincidencia textual con jerarquía evolutiva).*
 
 ## Variables independientes y dependientes
-- **Independientes**: Variante, tamaño y régimen; declarar parámetros específicos antes de medir.
+- **Independientes**: tamaño y régimen; $n \in \{12, 24, 48\}$, $L = 1024$, regímenes normal, estructurado, adversarial, variantes escaneo/min_heap y lcaBaseline/lca.
 - **dependientes**: Fusiones válidas, pares inspeccionados, tamaño de cola, similitud de clados sobre casos de referencia y tiempo; separar árboles con empates y ausencia de señal.
 
 ## Entradas y semillas
-- **Entradas**: Alineamientos públicos verificados mediante `data/SHA256SUMS.txt` (documentados en `SOURCES.md`), controles sintéticos generados deterministamente mediante las semillas de `data/seeds.csv`, y lotes de consultas en `queries.csv` (`nodo1, nodo2`).
-<!--- **Trazas de control (Sección 9 de `A.md`)**: Casos estructurados que cubren árbol de un solo nodo ($N = 1$, `(0,0)`), nodos iguales (`(4,4)`), relación parent-hijo (`(6,1)`), ramas opuestas (`(6,5)`) y mutación topológica entre revisiones (`rev = 1` $\rightarrow$ `rev = 2`).-->
+
+### Alineamiento público
+- **Archivo crudo**: `CP_83genes_nucleotide.nex` (de Sousa et al., 2020; DOI `10.5281/zenodo.3886964`; CC-BY 4.0), registrado en `data/manifest.csv` y verificado con `sha256sum -c data/SHA256SUMS.txt`.
+- **Subconjunto transformado**: `data/external/alignment.csv`, generado por `scripts/extraer_nexus_csv.sh` con **30 taxones × 1024 columnas** A/C/G/T. Se toman las primeras 1024 columnas sin gaps (`-`), bases ambiguas ni `?`, en el orden de aparición del NEXUS.
+- **Formato**: CSV con encabezado `taxon,secuencia`; todas las secuencias deben tener la misma longitud (el programa aborta si no están alineadas).
+
+### Controles sintéticos
+Generados de forma determinista por `benchmark.sh` (`gen_alignment`) con un LCG sembrado; longitud fija de **1024** columnas y tamaños **n = 12, 24, 48**:
+
+| Semilla ID | Valor | Uso | Régimen |
+|---|---:|---|---|
+| `s1` | 42 | `sintetico_normal` | Secuencia base con tasa de mutación creciente por taxón |
+| `s2` | 123 | `sintetico_estructurado` | 4 consensos cercanos con mutaciones pequeñas (distancias repetidas) |
+| `s3` | 777 | `sintetico_adversarial` | 6 consensos idénticos entre sí (empates masivos y pares obsoletos) |
+| `s4` | 999 | `consultas_lca` | Semilla reservada para el lote de consultas LCA de la extensión CS166 |
+
+Los valores se leen desde `data/seeds.csv`; cada corrida es reproducible con la misma semilla, tamaño y régimen.
+
+### Consultas LCA (`nodo1,nodo2`)
+- **Demo**: `data/demo/queries.csv`, 2 consultas (`0,1` y `2,3`) sobre el árbol de 4 taxones ($N = 7$).
+- **Carga externa**: `data/external/queries.csv`, 10 consultas sobre el árbol de 30 taxones ($N = 59$), incluyendo hojas (`0,1`), nodos internos (`30,58`), raíz (`0,57`), un nodo consigo mismo (`15,15`) y pares en ambos órdenes.
+- Los identificadores deben cumplir $0 \le u, v < N$; fuera de rango se lanza `NodeOutOfBoundsError`.
+
+### Repeticiones
+- `experiments/configuration.json` declara `repeticiones_tiempo = 5`. Las métricas reportadas en `results/bench_principal.csv` y `results/bench_CS166.csv` son **comparaciones, saltos y tamaño de cola**, no tiempos de reloj; por eso la campaña ejecuta una corrida determinista por configuración. La medición de latencia promediada queda como trabajo pendiente (ver limitaciones del informe).
 
 ## Validacion y oraculo
 - **Oráculo de topología**: Ambas variantes de UPGMA deben generar exactamente la misma secuencia de fusiones y el mismo árbol congelado para idéntica entrada.
@@ -37,3 +60,4 @@
 |Fecha|Versión|Cambio|Motivo|
 |---|---|---|---|
 | 05/12/2026 | 1.0 | creación del protocolo experimental| |
+| 17/12/2026 | 1.1 | completadas entradas, semillas, consultas y repeticiones | dejar explícito el origen y la reproducibilidad de los datos |

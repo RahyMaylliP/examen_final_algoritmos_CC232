@@ -1,7 +1,8 @@
 # Contribuciones
 
 Autor: RahyMaylliP (`rahy.maylli.p@uni.pe`)  
-Fecha de cierre: 2026-12-17
+Fecha de cierre: 2026-12-17  
+SHA de la versión entregada: `7a5a3f422d576365bf7e7128d6f47580d2f7ee51` (`7a5a3f4`)
 
 Registro de tareas: **tarea → fecha → archivo → prueba → SHA**.
 
@@ -15,7 +16,7 @@ Registro de tareas: **tarea → fecha → archivo → prueba → SHA**.
 | Código completo de S01–S13 y `test.sh` con logs | 2026-12-15 | `src/*.java` (11 clases), `test.sh`, `results/logs/`, `README.md`, `.gitignore` | `bash test.sh` (S01–S13) | `c540683` |
 | Pruebas y modificaciones de integración | 2026-12-16 | `src/CladeStats.java`, `src/ParAgenda.java`, `src/PhyloGraph.java`, `src/PhyloRun.java`, `src/TaxonLedger.java`, `src/freezeTree.java`, `test.sh`, `experiments/configuration.json` | `bash test.sh` | `5719cf6` |
 | Datos demo/external, semillas y logs de evidencia | 2026-12-16 | `data/demo/alignment.csv`, `data/demo/queries.csv`, `data/external/alignment.csv`, `data/external/queries.csv`, `data/seeds.csv`, `results/logs/` | `bash test.sh` y `bash run.sh --input data/demo --output results/demo` | `f413078` |
-| Cierre: corrección de integración, benchmark real, carga externa, E2E y documentación | 2026-12-17 | `src/PhyloRun.java`, `src/ParAgenda.java`, `src/CladeStats.java`, `src/PhyloGraph.java`, `test.sh`, `run.sh`, `benchmark.sh`, `scripts/extraer_nexus_csv.sh`, `data/manifest.csv`, `data/SHA256SUMS.txt`, `data/SOURCES.md`, `docs/Informe_tecnico.md`, `docs/Matriz_CC232.md`, `README.md` | `bash test.sh` (S01–S13 + E2E), `bash benchmark.sh --profile principal ...`, `bash benchmark.sh --profile cs166 ...` | Commit final de esta entrega |
+| Cierre: corrección de integración, benchmark real, carga externa, E2E y documentación | 2026-12-17 | `src/PhyloRun.java`, `src/ParAgenda.java`, `src/CladeStats.java`, `src/PhyloGraph.java`, `test.sh`, `run.sh`, `benchmark.sh`, `scripts/extraer_nexus_csv.sh`, `data/manifest.csv`, `data/SHA256SUMS.txt`, `data/SOURCES.md`, `docs/Informe_tecnico.md`, `docs/Matriz_CC232.md`, `README.md` | `bash test.sh` (S01–S13 + E2E), `bash benchmark.sh --profile principal ...`, `bash benchmark.sh --profile cs166 ...` | `7a5a3f4` |
 
 ## Evidencia de pruebas
 
